@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#edf4ff">
+    <meta name="description" content="A Cognifyz workspace with authenticated project ideas and a browser-only demo preview.">
+    <title>Secure workspace | Cognifyz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css?v=7">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+    <script src="./app.js?v=7" defer></script>
+  </head>
+  <body data-view="auth">
+    <div class="app-shell">
+      <main id="auth-view" class="auth-layout">
+        <aside class="auth-story">
+          <a class="brand brand-light" href="./" aria-label="Cognifyz home"><span class="brand-mark">C</span><span>cognifyz<span class="brand-dot">.</span></span></a>
+          <div class="story-content" data-aos="fade-up" data-aos-delay="100">
+            <p class="eyebrow eyebrow-light"><span class="live-dot"></span> A MORE THOUGHTFUL WORKSPACE</p>
+            <h1>Good ideas grow better <span>together.</span></h1>
+            <p id="auth-story-copy">Keep your team’s next steps organized in one private space. Your account protects your ideas and keeps them yours.</p>
+            <div class="story-points">
+              <div><i class="bi bi-shield-lock" aria-hidden="true"></i><span id="story-feature-one">Private by default</span></div>
+              <div><i class="bi bi-database-check" aria-hidden="true"></i><span id="story-feature-two">Saved securely to a database</span></div>
+              <div><i class="bi bi-kanban" aria-hidden="true"></i><span id="story-feature-three">Track ideas from plan to done</span></div>
+            </div>
+          </div>
+          <p class="story-foot">Strategy. Design. Technology with purpose.</p>
+          <div class="story-orbit" aria-hidden="true"><span></span><i></i></div>
+        </aside>
+
+        <div class="auth-main">
+          <div class="auth-topline"><span id="auth-topline-label">COGNIFYZ / SECURE ACCESS</span><span><i class="bi bi-lock-fill" aria-hidden="true"></i> <span id="auth-session-label">Protected session</span></span></div>
+          <section class="auth-card" aria-labelledby="auth-title" data-aos="fade-up" data-aos-delay="180">
+            <div class="auth-card-heading">
+              <p class="eyebrow" id="auth-eyebrow">WELCOME BACK</p>
+              <h2 id="auth-title">Sign in to your space.</h2>
+              <p id="auth-subtitle">Your ideas are waiting right where you left them.</p>
+            </div>
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+              <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true">Sign in</button>
+              <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false">Create account</button>
+            </div>
+            <form id="auth-form" novalidate>
+              <div class="auth-field" id="name-field" hidden>
+                <label for="auth-name">Your name</label>
+                <input class="form-control" id="auth-name" name="name" autocomplete="name" minlength="2" maxlength="80" placeholder="Jordan Lee">
+                <small class="field-error" id="name-error"></small>
+              </div>
+              <div class="auth-field">
+                <label for="auth-email">Email address</label>
+                <input class="form-control" id="auth-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com">
+                <small class="field-error" id="email-error"></small>
+              </div>
+              <div class="auth-field">
+                <div class="label-row"><label for="auth-password">Password</label><button class="text-button" type="button" id="password-toggle" aria-pressed="false">Show</button></div>
+                <input class="form-control" id="auth-password" name="password" type="password" autocomplete="current-password" maxlength="128" required placeholder="Enter your password">
+                <small class="field-hint" id="password-hint" hidden>Use 10+ characters with uppercase, lowercase, a number, a symbol, and no spaces.</small>
+                <small class="field-error" id="password-error"></small>
+              </div>
+              <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+              <button class="btn btn-primary auth-submit" id="auth-submit" type="submit">Sign in <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+              <p class="auth-switch" id="auth-switch">New to Cognifyz? <button type="button" class="text-button" data-switch="register">Create an account</button></p>
+            </form>
+            <div class="auth-security"><i class="bi bi-shield-check" aria-hidden="true"></i><span id="auth-security-message">Your password is hashed and never stored as plain text.</span></div>
+          </section>
+          <p class="auth-footer" id="auth-footer-note">By continuing, you agree to keep your account details secure.</p>
+        </div>
+      </main>
+
+      <section id="dashboard-view" class="dashboard-view" aria-label="Cognifyz workspace" hidden>
+        <header class="dashboard-header" data-aos="fade-down" data-aos-duration="500">
+          <a class="brand" href="./" aria-label="Cognifyz dashboard home"><span class="brand-mark">C</span><span>cognifyz<span class="brand-dot">.</span></span></a>
+          <div class="header-user"><span class="user-avatar" id="user-avatar">C</span><span class="user-name" id="user-name"></span><button class="btn btn-outline-primary btn-sm" id="logout-button" type="button"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out</button></div>
+        </header>
+        <main class="container dashboard-main">
+          <section class="dashboard-hero" data-aos="fade-up" data-aos-delay="80">
+            <div><p class="eyebrow eyebrow-light" id="workspace-eyebrow">YOUR PRIVATE WORKSPACE</p><h1>Make room for <span>what’s next.</span></h1><p id="dashboard-hero-copy">Your ideas are saved to your account and only visible to you.</p></div>
+            <div class="hero-art" aria-hidden="true"><i class="bi bi-lightbulb"></i><span></span></div>
+          </section>
+          <section class="stats-grid" aria-label="Your idea statistics">
+            <article class="stat-card" data-aos="zoom-in" data-aos-delay="80"><span class="stat-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></span><span class="stat-label">Your ideas</span><strong id="stat-total">0</strong><span class="stat-note" id="stat-storage-note">Saved to your account</span></article>
+            <article class="stat-card" data-aos="zoom-in" data-aos-delay="150"><span class="stat-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span><span class="stat-label">In progress</span><strong id="stat-progress">0</strong><span class="stat-note">Moving forward</span></article>
+            <article class="stat-card" data-aos="zoom-in" data-aos-delay="220"><span class="stat-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span><span class="stat-label">Completed</span><strong id="stat-completed">0</strong><span class="stat-note">Ready to celebrate</span></article>
+          </section>
+          <section class="ideas-section" aria-labelledby="ideas-heading" data-aos="fade-up" data-aos-delay="120">
+            <div class="section-toolbar"><div><p class="eyebrow" id="board-eyebrow">YOUR PRIVATE BOARD</p><h2 id="ideas-heading">Project ideas</h2></div><button class="btn btn-primary add-button" id="add-idea" type="button"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add an idea</button></div>
+            <div class="filter-row"><label class="visually-hidden" for="status-filter">Filter by status</label><select class="form-select filter-select" id="status-filter"><option value="All">All statuses</option><option>Planned</option><option>In progress</option><option>Completed</option></select><span class="result-count" id="result-count"></span></div>
+            <p class="page-message" id="page-message" role="status" aria-live="polite"></p>
+            <div class="idea-grid row g-3" id="idea-list" aria-live="polite" aria-busy="true"></div>
+          </section>
+          <footer class="dashboard-note"><i class="bi bi-database-lock" id="dashboard-storage-icon" aria-hidden="true"></i><span id="dashboard-storage-note">Your ideas are stored in SQLite and scoped to your account.</span></footer>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" aria-live="polite" aria-atomic="true">
+      <div id="app-toast" class="toast app-toast" role="status">
+        <div class="toast-body"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span id="toast-message"></span><button type="button" class="btn-close ms-auto" data-bs-dismiss="toast" aria-label="Dismiss notification"></button></div>
+      </div>
+    </div>
+    <div class="modal fade" id="idea-modal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered"><div class="modal-content idea-modal-content">
+        <form id="idea-form" novalidate>
+          <div class="modal-header"><div><p class="eyebrow mb-1">YOUR WORKSPACE</p><h2 class="modal-title fs-4" id="modal-title">Add an idea</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <input type="hidden" id="idea-id">
+            <div class="mb-3"><label class="form-label" for="idea-title">Idea title <span aria-hidden="true">*</span></label><input class="form-control" id="idea-title" name="title" minlength="3" maxlength="80" required placeholder="e.g. Improve project handoffs"><div class="invalid-feedback">Use 3–80 characters for the title.</div></div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6"><label class="form-label" for="idea-category">Category <span aria-hidden="true">*</span></label><select class="form-select" id="idea-category" name="category" required><option value="">Choose one</option><option>Design</option><option>Development</option><option>Research</option><option>Marketing</option></select><div class="invalid-feedback">Choose a category.</div></div>
+              <div class="col-sm-6"><label class="form-label" for="idea-status">Status <span aria-hidden="true">*</span></label><select class="form-select" id="idea-status" name="status" required><option>Planned</option><option>In progress</option><option>Completed</option></select><div class="invalid-feedback">Choose a status.</div></div>
+            </div>
+            <div><div class="d-flex justify-content-between align-items-baseline"><label class="form-label" for="idea-description">Short description</label><span class="char-count" id="description-count">0 / 500</span></div><textarea class="form-control" id="idea-description" name="description" rows="4" maxlength="500" placeholder="What are you hoping to make possible?"></textarea><div class="invalid-feedback">Description must be 500 characters or fewer.</div></div>
+            <p class="modal-error" id="modal-error" role="alert"></p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary" id="save-idea">Save idea</button></div>
+        </form>
+      </div></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
